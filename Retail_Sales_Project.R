@@ -1,0 +1,49 @@
+setwd("/cloud/project")
+
+library(shiny)
+library(ggplot2)
+library(dplyr)
+
+sales <- read.csv("Group1_Retail_Sales.csv")
+
+sales$Product_Category <- as.factor(sales$Product_Category)
+sales$Region <- as.factor(sales$Region)
+sales$Month_Name <- factor(month.abb[sales$Month], levels = month.abb)
+
+category_choices <- c("All Categories", levels(sales$Product_Category))
+region_choices <- levels(sales$Region)
+
+
+
+ui <- fluidPage(
+  
+  titlePanel("Retail Sales By Susana Gonzalez, Monserat Leon, Syed Ahmad, and Miguel Ramos"),
+  
+  fluidRow(
+    column(12,
+           h4("Business Question"),
+           p("Which product categories and regions generate the most revenue?"),
+           h4("About the Dataset"),
+           p("This is a dataset with",
+             nrow(sales), "monthly sales records. Each row shows month & product category,",
+             "region, units sold, unit price, and revenue.",
+             "Categories: Beauty, Clothing, Electronics, Home, Sports.",
+             "Regions: East, North, South, West."),
+           hr())
+  ),
+  
+  sidebarLayout(
+    sidebarPanel(
+      h4("Filters"),
+      selectInput("category", "Product Category:",
+                  choices = category_choices, selected = "All Categories"),
+      checkboxGroupInput("region", "Regions:",
+                         choices = region_choices, selected = region_choices),
+      sliderInput("months", "Months Range:",
+                  min = 1, max = 12, value = c(1, 12), step = 1)
+    )
+    
+  
+    
+  )
+)
