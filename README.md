@@ -17,3 +17,7 @@ Management should prioritize maintaining sufficient inventory for the clothing c
 ### Individual Contribution - Susana Gonzalez
 
 Business data analysis, interpretation of sales performance, development of business findings and recommendations, and README documentation.
+
+### Individual Contribution - Monserat Leon
+
+Developed two ggplot2 visualizations displaying revenue by product category and region. Created a summary table displaying total revenue, total units sold, and average revenue per record. Integrated the visualizations and summary table into the Shiny dashboard and tested the application.
