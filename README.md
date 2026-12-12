@@ -22,6 +22,10 @@ Business data analysis, interpretation of sales performance, development of busi
 
 Developed two ggplot2 visualizations displaying revenue by product category and region. Created a summary table displaying total revenue, total units sold, and average revenue per record. Integrated the visualizations and summary table into the Shiny dashboard and tested the application.
 
+### Individual Contribution - Syed Ahmad
+
+Worked on the reactivity portion of the app. Connected the filters to both graphs and the sales summary table so they automatically update when the user makes a selection. Tested everything in Posit Cloud.
+
 ## Quality Assurance and Application Testing
 
 Testing was conducted in Posit Cloud using the updated Shiny application provided by Miguel.
