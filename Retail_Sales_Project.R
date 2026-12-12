@@ -41,9 +41,53 @@ ui <- fluidPage(
                          choices = region_choices, selected = region_choices),
       sliderInput("months", "Months Range:",
                   min = 1, max = 12, value = c(1, 12), step = 1)
+    ),
+    
+    # Dashboard visualizations and summary
+    mainPanel(
+      plotOutput("categoryPlot"),
+      plotOutput("regionPlot"),
+      h3("Sales Summary"),
+      tableOutput("salesSummary")
     )
-    
-  
-    
   )
 )
+
+server <- function(input, output) {
+  
+  # Revenue by product category
+  output$categoryPlot <- renderPlot({
+    ggplot(sales, aes(x = Product_Category, y = Revenue)) +
+      geom_col(fill = "steelblue") +
+      labs(title = "Revenue by Product Category",
+           x = "Product Category",
+           y = "Total Revenue ($)") + 
+      scale_y_continuous(labels = scales::label_dollar()) +
+      theme_minimal()
+  })
+  
+  # Revenue by region
+  output$regionPlot <- renderPlot({
+    ggplot(sales, aes(x = Region, y = Revenue)) +
+      geom_col(fill = "seagreen") +
+      coord_flip() +
+      labs(title = "Revenue by Region",
+           x = "Region",
+           y = "Total Revenue ($)") +
+      scale_y_continuous(labels = scales::label_dollar()) +
+      theme_minimal()
+  })
+  
+  # Sales summary table
+  output$salesSummary <- renderTable({
+    sales %>%
+      summarise(
+        TotalRevenue = sum(Revenue, na.rm = TRUE),
+        TotalUnits = sum(Units_Sold, na.rm = TRUE),
+        AverageRevenue = mean(Revenue, na.rm = TRUE)
+      )
+  })
+}
+
+# Launch the application
+shinyApp(ui = ui, server = server)
