@@ -21,3 +21,26 @@ Business data analysis, interpretation of sales performance, development of busi
 ### Individual Contribution - Monserat Leon
 
 Developed two ggplot2 visualizations displaying revenue by product category and region. Created a summary table displaying total revenue, total units sold, and average revenue per record. Integrated the visualizations and summary table into the Shiny dashboard and tested the application.
+
+## Quality Assurance and Application Testing
+
+Testing was conducted in Posit Cloud using the updated Shiny application provided by Miguel.
+
+### Testing Results
+
+- Successfully launched the application after minor code adjustments.
+- Verified that all three interactive filters function correctly.
+- Confirmed that both visualizations and the summary table update when filters are adjusted.
+- Verified the total revenue of $409,147 across 120 records.
+- Confirmed Clothing revenue of $117,687 and South region revenue of $135,434.
+- Tested the January–June filter, which returned $185,274 in revenue across 60 records.
+- Confirmed that empty region selections display an appropriate message without crashing the application.
+- Verified that the findings and recommendation tab displays correctly.
+
+### Testing Conclusion
+
+All local functional tests were successful. Final testing of the integrated and published application is pending.
+
+### Additional Individual Contribution - Susana Gonzalez
+
+Conducted quality assurance testing, verified dashboard functionality and revenue figures, tested interactive filters, and documented testing results for Requirement #8.
