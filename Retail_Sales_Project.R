@@ -55,6 +55,32 @@ ui <- fluidPage(
 
 server <- function(input, output) {
   
+  # Reactive filtering - Syed Ahmad
+  filtered_sales <- reactive({
+    
+    data <- sales
+    
+    if (input$category != "All Categories") {
+      data <- data %>%
+        filter(Product_Category == input$category)
+    }
+    
+    data <- data %>%
+      filter(
+        Region %in% input$region,
+        Month >= input$months[1],
+        Month <= input$months[2]
+      )
+    
+    validate(
+      need(nrow(data) > 0,
+           "No sales records match the selected filters.")
+    )
+    
+    return(data)
+  })
+
+
   # Revenue by product category
   output$categoryPlot <- renderPlot({
     ggplot(sales, aes(x = Product_Category, y = Revenue)) +
