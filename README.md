@@ -26,6 +26,10 @@ Developed two ggplot2 visualizations displaying revenue by product category and 
 
 Worked on the reactivity portion of the app. Connected the filters to both graphs and the sales summary table so they automatically update when the user makes a selection. Tested everything in Posit Cloud.
 
+### Individual Contribution - Miguel Ramos
+
+Built the title with every group member's names. Imported & prepared Group1_Retail_Sales.csv dataset into R. Added the business question and dataset description. Made a category menu, regions checkbox, and month slider. Added a tab to show the plots & summary, findings & recommendation.
+
 ## Quality Assurance and Application Testing
 
 Testing was conducted in Posit Cloud using the updated Shiny application provided by Miguel.
